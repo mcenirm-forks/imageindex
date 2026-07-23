@@ -1981,11 +1981,22 @@ sub extract_image_info {
 
     $info{$pathname}{'file'} = $filename;
 
-    # Use mtime as a fallback date in case we don't have exif data
-    my ($dev,$ino,$mode,$nlink,$uid,$gid,$rdev,$size,
-	$atime,$mtime,$ctime,$blksize,$blocks) = stat($pathname);
+    # Set a fallback datetime, which will get overwritten by EXIF data if available:
+    #  * from a date-like pattern in the filename, or
+    #  * from the file's mtime.
+    # format_date expects it to be YYYYMMDDHHMM.SS
+    # and local time is assumed.
+    if (
+	$filename =~ m/\b(?<yyyy>\d{4})(?<mm>\d{2})(?<dd>\d{2})\b/
+	or
+	$filename =~ m/\b(?<yyyy>\d{4})-(?<mm>\d{2})-(?<dd>\d{2})\b/
+    ) {
+	$info{$pathname}{'date'} = "$+{yyyy}$+{mm}$+{dd}0000.00";
+    } else {
+	my ($dev,$ino,$mode,$nlink,$uid,$gid,$rdev,$size,$atime,$mtime,$ctime,$blksize,$blocks) = stat($pathname);
+	$info{$pathname}{'date'} = POSIX::strftime ("%Y%m%d%H%M.%S",localtime($mtime));
+    }
 
-    $info{$pathname}{'date'} = POSIX::strftime ("%Y%m%d%H%M.%S",localtime($mtime));
     $info{$pathname}{'x'} = $image->Get('width');
     $info{$pathname}{'y'} = $image->Get('height');
     $info{$pathname}{'geometry'} = $info{$pathname}{'x'} . "x" . $info{$pathname}{'y'};
