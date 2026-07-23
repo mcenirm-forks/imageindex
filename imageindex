@@ -46,100 +46,102 @@
 #
 ######################################################################
 
+use v5.26;
+
 #
 # Configuration options
 #
 
 # sizes / dirs
-$thumbnail_dir = 'thumbnail';
-$default_thumbnail_x = 200;
-$default_thumbnail_y = 200;
+my $thumbnail_dir = 'thumbnail';
+my $default_thumbnail_x = 200;
+my $default_thumbnail_y = 200;
 
 # If both dimensions of the original are within this much of the thumb
 # dimensions we will skip the thumbnail and just use the original
-$thumbnail_threshold = 1.0;
+my $thumbnail_threshold = 1.0;
 
 # tesla
 
-$med_x = 800;
-$med_y = 600;
-$med_dir = 'medium';
+my $med_x = 800;
+my $med_y = 600;
+my $med_dir = 'medium';
 
 # If both dimensions of the original are within this much of the "medium"
 # dimensions we will skip creating the medium-size format and just use the
 # original
-$med_threshold = 1.6;
+my $med_threshold = 1.6;
 
 # Enable/disable features, set default for various flags
-$do_recurse = 0;                      # Recurse into subdirs?
-$do_medium = 1;                       # Generate medium-format?
-$do_slide = 1;                        # Generate slides/frame view?
-$do_detail = 1;                       # Generate details page?
-$do_dirs = 1;                         # Create directory entries?
-$do_captions = 1;                     # Use caption info stored in images?
-$do_montage = 1;                      # Create directory montages?
-$do_emoticons = 1;                    # Replace ASCII smiley's with images?
-$do_reverse = 0;                      # Sort timestamps in reverse order?
-$do_video_files = 1;                  # process video files with mplayer?
-$do_video_thumbnail_icons = 1;        # Annotate movie icon onto thumbnails of video files
+my $do_recurse = 0;                      # Recurse into subdirs?
+my $do_medium = 1;                       # Generate medium-format?
+my $do_slide = 1;                        # Generate slides/frame view?
+my $do_detail = 1;                       # Generate details page?
+my $do_dirs = 1;                         # Create directory entries?
+my $do_captions = 1;                     # Use caption info stored in images?
+my $do_montage = 1;                      # Create directory montages?
+my $do_emoticons = 1;                    # Replace ASCII smiley's with images?
+my $do_reverse = 0;                      # Sort timestamps in reverse order?
+my $do_video_files = 1;                  # process video files with mplayer?
+my $do_video_thumbnail_icons = 1;        # Annotate movie icon onto thumbnails of video files
 
 # video file options
 
 # Brute force way of filtering out any "movie" files (mpg, mp4, avi,
 # mov, etc.) which might lurk in a directory
 #
-$video_regexp = '(avi|mov|mpg|mpeg|mjpeg|m1v|m2v|wmv|fli|nuv|vob|ogm|vcd|svcd|mp4|qt)';
+my $video_regexp = '(avi|mov|mpg|mpeg|mjpeg|m1v|m2v|wmv|fli|nuv|vob|ogm|vcd|svcd|mp4|qt)';
 
 # Control which corner video icons are overlayed onto thumbnails of
 # of video files. Values can be: SouthWest, NorthWest, NorthEast, SouthEast
-$video_icon_gravity = 'SouthWest';
+my $video_icon_gravity = 'SouthWest';
 
 # Control which video "icon" is overlayed on top of thumbnails of video files
 # 1 = yellow dot with "play" arrow
 # 2 = purplish icon of video camera
-$video_icon = 1;
+my $video_icon = 1;
 
 # end video file options
 
-$max_video_icons = 0;      # do not adjust, this is just a global variable
+my $max_video_icons = 0;      # do not adjust, this is just a global variable
 
 # What the various image links point to - can be 'index', 'fullsize',
 # 'medium', 'thumbnail', 'slide', or 'details'
-$index_linkto = 'slide';
-$details_linkto = 'index';
-$slide_linkto = 'fullsize';
+my $index_linkto = 'slide';
+my $details_linkto = 'index';
+my $slide_linkto = 'fullsize';
 
 # Default number of columns to use
-$default_columns = 3;
+my $default_columns = 3;
 
 # Orientation of slide frame - 'horizontal' or 'vertical'
-$frame_orient = 'vertical';
+my $frame_orient = 'vertical';
 
 # Location of items in slide pages; 'top', 'bottom', or 'none'
-$slide_caption = 'top';
-$slide_date = 'bottom';
+my $slide_caption = 'top';
+my $slide_date = 'bottom';
 
 # Details index uses thumbs reduced by this amount
-$detailshrink = 2;
+my $detailshrink = 2;
 
 # Quality for generated images
-$thumb_quality = 50;
-$med_quality = 80;
+my $thumb_quality = 50;
+my $med_quality = 80;
 
 # Minimum and maximum number of tiles in directory montage images
-$montage_min = 4;
-$montage_max = 36;
+my $montage_min = 4;
+my $montage_max = 36;
 
 # Space between montage images
-$montage_whitespace = 2;
+my $montage_whitespace = 2;
 
 # What to do with leftover montage tiles; can be
 # 'blank' or 'repeat'
-$montage_fill = 'blank';
+my $montage_fill = 'blank';
 
 # Stylesheet specs
 # Set element font, etc. properties here
-$stylesheet = '
+my $stylesheet = '
 body { color: black; background: white; }
 
 /* Fonts in the title */
@@ -176,12 +178,12 @@ a:active { color: red; }
 
 
 # Text
-$emptycell          = "<I>empty</I>";
-$updirtext          = "up one directory";
-$framelinktext      = "slideshow view (frames)";
-$detaillinktext     = "details index";
-$indexlinktext      = "main index";
-$default_titletext  = "Image directory";
+my $emptycell          = "<I>empty</I>";
+my $updirtext          = "up one directory";
+my $framelinktext      = "slideshow view (frames)";
+my $detaillinktext     = "details index";
+my $indexlinktext      = "main index";
+my $default_titletext  = "Image directory";
 
 # These five variables control the TITLE attribute on anchor constructs in the
 # index and frame views. When TITLE attributes are given they are usually
@@ -209,11 +211,11 @@ $default_titletext  = "Image directory";
 # related constructs are interpolated using the date/time format variables
 # defined below.
 #
-$framethumbtitle  = "%f - %d";
-$indexthumbtitle  = "%f (%s)";
-$slidethumbtitle  = "%f (%s)";
-$detailthumbtitle = "%c";
-$montagetitle     = "%n images %b through %e";
+my $framethumbtitle  = "%f - %d";
+my $indexthumbtitle  = "%f (%s)";
+my $slidethumbtitle  = "%f (%s)";
+my $detailthumbtitle = "%c";
+my $montagetitle     = "%n images %b through %e";
 
 # Date/Time format strings. These strings are formatted much like the above
 # variables and the definitions of the escape sequences come from the POSIX
@@ -237,35 +239,35 @@ $montagetitle     = "%n images %b through %e";
 #    %D    is equivalent to "%m/%d/%y" (in *dateformat variables only).
 #    %%    is replaced by a literal "%".
 
-$framedateformat = "%m/%d/%Y";
-$frametimeformat = "%r";
+my $framedateformat = "%m/%d/%Y";
+my $frametimeformat = "%r";
 
-$indexdateformat = "%m/%d/%Y";
-$indextimeformat = "%r";
+my $indexdateformat = "%m/%d/%Y";
+my $indextimeformat = "%r";
 
-$slidedateformat = "%m/%d/%Y";
-$slidetimeformat = "%r";
+my $slidedateformat = "%m/%d/%Y";
+my $slidetimeformat = "%r";
 
-$detaildateformat = "%m/%d/%Y";
-$detailtimeformat = "%I:%M %p";
+my $detaildateformat = "%m/%d/%Y";
+my $detailtimeformat = "%I:%M %p";
 
 # Pathnames
-$indexfile = 'index.html';
-$detailfile = 'details.html';
-$framefile = 'frame.html';
-$slidefile =  'slides.html';
-$slide_dir = 'slides';
-$stylefile = 'style.css';
-$montagefile = 'montage.jpg';
-$emoticonprefix = 'ii_';
-$emoticonsmile = $emoticonprefix . 'smile.png';
-$emoticonwink  = $emoticonprefix . 'wink.png';
-$emoticonfrown = $emoticonprefix . 'frown.png';
+my $indexfile = 'index.html';
+my $detailfile = 'details.html';
+my $framefile = 'frame.html';
+my $slidefile =  'slides.html';
+my $slide_dir = 'slides';
+my $stylefile = 'style.css';
+my $montagefile = 'montage.jpg';
+my $emoticonprefix = 'ii_';
+my $emoticonsmile = $emoticonprefix . 'smile.png';
+my $emoticonwink  = $emoticonprefix . 'wink.png';
+my $emoticonfrown = $emoticonprefix . 'frown.png';
 
 # File exclusion customization (regex)
 # (Anything non-image and non-dir will be skipped automatically, this just
 #  makes it silent)
-@exclude = qw(
+my @exclude = qw(
 	      ^CVS$
 	      ^.nautilus-metafile.xml$
 	      ^.thumbnails$
@@ -279,19 +281,19 @@ $emoticonfrown = $emoticonprefix . 'frown.png';
 
 
 # Metatags
-$columnsmetatag   = 'Columns';
-$titlemetatag     = 'Title';
-$begindatemetatag = 'DateBegin';
-$enddatemetatag   = 'DateEnd';
-$excludemetatag   = 'ExcludedFiles';
-$skipmetatag      = 'SkipMontageFiles';
-$numimagesmetatag = 'NumImages';
-$reversemetatag   = 'Reverse';
-$thumbxmetatag    = 'ThumbnailX';
-$thumbymetatag    = 'ThumbnailY';
+my $columnsmetatag   = 'Columns';
+my $titlemetatag     = 'Title';
+my $begindatemetatag = 'DateBegin';
+my $enddatemetatag   = 'DateEnd';
+my $excludemetatag   = 'ExcludedFiles';
+my $skipmetatag      = 'SkipMontageFiles';
+my $numimagesmetatag = 'NumImages';
+my $reversemetatag   = 'Reverse';
+my $thumbxmetatag    = 'ThumbnailX';
+my $thumbymetatag    = 'ThumbnailY';
 
 # Any of the above can be overridden in an rc file in the user's home dir
-$rcfile = "$ENV{'HOME'}/.imageindexrc";
+my $rcfile = "$ENV{'HOME'}/.imageindexrc";
 
 ######################################################################
 #
@@ -325,7 +327,7 @@ use File::Basename;
 use File::Copy;
 use English;
 use Carp;
-require 'flush.pl';
+use IO::Handle;
 
 # to shut up -w
 use vars qw($opt_recurse);
@@ -338,6 +340,20 @@ use vars qw($opt_debug);
 use vars qw($opt_showexcluded);
 use vars qw($opt_version);
 use vars qw($opt_updirindexoverride);
+
+use vars qw(@opt_exclude);
+use vars qw($opt_caption);
+use vars qw($opt_columns);
+use vars qw($opt_destdir);
+use vars qw($opt_forceregen);
+use vars qw($opt_includeall);
+use vars qw($opt_medium);
+use vars qw($opt_montage);
+use vars qw($opt_reverse);
+use vars qw($opt_rotate);
+use vars qw($opt_title);
+use vars qw($opt_x);
+use vars qw($opt_y);
 
 &GetOptions(
 	    'title=s',
@@ -370,12 +386,13 @@ use vars qw($opt_updirindexoverride);
 # Find out which platform we're on so we don't give incorrect options to needed
 # commands
 #
-$uname = `uname -s`;
+my $uname = `uname -s`;
 chomp ($uname);
 
 # Override config variables
+my %opt_d;
 foreach my $var (keys %opt_d) {
-    $value = $opt_d{$var};
+    my $value = $opt_d{$var};
     print "(override) $var = $value\n";
     eval("\$$var=\"$value\"");
 }
@@ -404,6 +421,7 @@ if (defined ($opt_rotate)) {
 }
 
 # The directory to search is the first argument
+my $srcdir;
 if (defined($ARGV[0])) {
     $srcdir = $ARGV[0];
     $srcdir =~ s:/$::;
@@ -423,7 +441,7 @@ if (defined($opt_debug)) {
 }
 
 # Where to generate files
-$destdir = $srcdir;
+my $destdir = $srcdir;
 if (defined($opt_destdir)) {
     $destdir = $opt_destdir;
     $destdir =~ s:/$::;
@@ -477,7 +495,7 @@ if (!defined(&image_info)) {
 }
 
 opendir(DIR, "$srcdir") || die "Can't open dir $srcdir: ($!)\n";
-@files = readdir DIR;
+my @files = readdir DIR;
 closedir(DIR);
 @files = grep (!/^\.?\.$/, @files);
 
@@ -521,9 +539,45 @@ my $max_mont_thumb_y = 0;
 
 my $mplayer_prog = &find_in_path ('mplayer');
 
+my @details;
+my @frame;
+my @index;
+my @montagefiles;
+my @opt_skipmont;
+
+my %back;
+my %chosen;
+my %dir_timestamp;
+my %emoticon;
+my %forward;
+my %image_cache;
+my %info;
+my %med_backref;
+my %png;
+my %remember_warning;
+my %skipmedium;
+my %skipmont;
+my %skipthumb;
+my %slide_backref;
+my %thumb_backref;
+my %timestamp;
+my %write_meta_tag;
+
+my $current_columns;
+my $current_reverse;
+my $current_thumbnail_x;
+my $current_thumbnail_y;
+my $current_titletext;
+my $first_slide;
+my $firstdate;
+my $icon;
+my $lastdate;
+my $name;
+my $verstring;
+
 # Extract info
 print "Extracting image info";
-flush (STDOUT);
+STDOUT->flush();
 
 foreach my $file (@files) {
 
@@ -603,7 +657,7 @@ foreach my $checkdir ($thumbnail_dir, $med_dir, $slide_dir) {
 
 # Iterate over the files based on timestamp
 # This is just to get back/forward links
-undef $prev;
+my $prev = undef;
 foreach (sort bynumber keys %timestamp) {
 
     foreach my $pathname (sort @{$timestamp{$_}}) {
@@ -682,7 +736,7 @@ foreach (sort bynumber keys %timestamp) {
 		    my $tmpfile = &extract_first_frame_jpg ($pathname, $tmp_jpg_dir, $mplayer_prog);
 		    $retval = $image->Read(filename=>$tmpfile);
 		    warn "$retval" if "$retval";
-		    $retval = $image->Set(interlace=>Line);
+		    $retval = $image->Set(interlace=>'Line');
 		    warn "$retval" if "$retval";
 		    # always want 100% here instead of $med_quality
 		    $retval = $image->Set(quality=>100);
@@ -768,7 +822,7 @@ foreach (sort bynumber keys %timestamp) {
 		    warn "$retval" if "$retval";
 		    $retval = $image->Resize(geometry=>$newgeom);
 		    warn "$retval" if "$retval";
-		    $retval = $image->Set(interlace=>Line);
+		    $retval = $image->Set(interlace=>'Line');
 		    warn "$retval" if "$retval";
 		    # always want 100% here instead of $med_quality
 		    $retval = $image->Set(quality=>100);
@@ -839,7 +893,7 @@ foreach (sort bynumber keys %timestamp) {
 		    warn "$retval" if "$retval";
 		    $retval = $image->Resize(geometry=>$newgeom);
 		    warn "$retval" if "$retval";
-		    $retval = $image->Set(interlace=>Line);
+		    $retval = $image->Set(interlace=>'Line');
 		    warn "$retval" if "$retval";
 		    $retval = $image->Set(quality=>$med_quality);
 		    warn "$retval" if "$retval";
@@ -902,7 +956,7 @@ foreach (sort bynumber keys %timestamp) {
 		my $tmpfile = &extract_first_frame_jpg ($pathname, $tmp_jpg_dir, $mplayer_prog);
 		$retval = $image->Read(filename=>$tmpfile);
 		warn "$retval" if "$retval";
-		$retval = $image->Set(interlace=>Line);
+		$retval = $image->Set(interlace=>'Line');
 		warn "$retval" if "$retval";
 		$retval = $image->Set(quality=>$thumb_quality);
 		warn "$retval" if "$retval";
@@ -985,7 +1039,7 @@ foreach (sort bynumber keys %timestamp) {
 		    warn "$retval" if "$retval";
 		    $retval = $image->Resize(geometry=>$newgeom);
 		    warn "$retval" if "$retval";
-		    $retval = $image->Set(interlace=>Line);
+		    $retval = $image->Set(interlace=>'Line');
 		    warn "$retval" if "$retval";
 		    # Always want 100% here instead of $thumb_quality
 		    $retval = $image->Set(quality=>100);
@@ -1081,7 +1135,7 @@ foreach (sort bynumber keys %timestamp) {
 			warn "$retval" if "$retval";
 			$retval = $image->Resize(geometry=>$newgeom);
 			warn "$retval" if "$retval";
-			$retval = $image->Set(interlace=>Line);
+			$retval = $image->Set(interlace=>'Line');
 			warn "$retval" if "$retval";
 			$retval = $image->Set(quality=>$thumb_quality);
 			warn "$retval" if "$retval";
@@ -1130,7 +1184,7 @@ foreach (sort bynumber keys %timestamp) {
 
 	# Set the max montage thumb sizes, to be used when creating montage images
 	#
-	$bn = basename ($thumbnail);
+	my $bn = basename ($thumbnail);
 	unless (defined ($skipmont{$bn})) {
 	    if ($info{$pathname}{'thumb_x'} > $max_mont_thumb_x) {
 		$max_mont_thumb_x = $info{$pathname}{'thumb_x'};
@@ -1708,7 +1762,7 @@ sub extract_file_info {
 	# at the user so that the video regexp might be adjusted
 	if ($retval == -1) {
 	    print "\nwarning: $pathname identified by extension as video file but mplayer doesn't recognize it\n";
-	    flush (STDOUT);
+	    STDOUT->flush();
 	}
     } else  {
 	&extract_image_info ($filename);
@@ -1731,15 +1785,15 @@ sub extract_movie_info {
     my ($arate, $anch, $length, $is_video);
 
     print ".";
-    flush (STDOUT);
+    STDOUT->flush();
 
     if ($mplayer_prog eq '' || ($do_video_files == 0)) {
 	if (($do_video_files != 0) && $mplayer_prog eq '') {
 	    print "\nwarning: Trying to process video files but cannot find mplayer in \$path!\n";
-	    flush (STDOUT);
+	    STDOUT->flush();
 	}
 	print "\nSkipping $pathname";
-	flush (STDOUT);
+	STDOUT->flush();
 	return 0;
     } else {
 	$object_counter++;
@@ -1893,14 +1947,14 @@ sub extract_image_info {
     my $i;
 
     print ".";
-    flush (STDOUT);
+    STDOUT->flush();
 
     $retval = $image->Read($pathname);
 
 
     if ($retval ne "") {
 	print "\nSkipping $pathname";
-	flush (STDOUT);
+	STDOUT->flush();
 	return;
     } else {
 	$object_counter++;
@@ -2298,7 +2352,7 @@ sub page_header {
     if (defined($lastdate)) {
 	print "<META NAME=\"$enddatemetatag\" CONTENT=\"$lastdate\">\n";
     }
-    if (!defined ($opt_includeall) && defined (@opt_exclude) && scalar (@opt_exclude)) {
+    if (!defined ($opt_includeall) && @opt_exclude) {
 	my $tmp = join (',', @opt_exclude);
 	my $etmp;
 
@@ -2311,7 +2365,7 @@ sub page_header {
     }
     printf ("<META NAME=\"$numimagesmetatag\" CONTENT=\"%d\">\n", $image_counter);
 
-    if (defined (@opt_skipmont) && scalar (@opt_skipmont)) {
+    if (@opt_skipmont) {
 	my $tmp = join (',', @opt_skipmont);
 	printf ("<META NAME=\"$skipmetatag\" CONTENT=\"%s\">\n", $tmp);
     }
@@ -2475,7 +2529,7 @@ sub exclude_files {
     # then process. Check to see if any of the -skipmont options were given as
     # strings of filenames concatenated with ',' characters. If so, support it.
     #
-    if (defined (@opt_skipmont)) {
+    if (@opt_skipmont) {
 	foreach (@opt_skipmont) {
 	    (@tokens) = split (/,/, $_);
 	    foreach $token (@tokens) {
@@ -2499,7 +2553,7 @@ sub exclude_files {
     # then process. Check to see if any of the -exclude options were given as
     # strings of filenames concatenated with ',' characters. If so, support it.
     #
-    if (defined (@opt_exclude)) {
+    if (@opt_exclude) {
 	# -includeall takes priority over -exclude on the commandline if they are
 	# used together (wierd, but ...)
 	#
@@ -2786,6 +2840,7 @@ sub rotate_image {
     my ($name,$path,$suffix) = fileparse($file,'\.\S+');
     my $thumb;
     my $medium;
+    my $deg;
 
     my $image = new Image::Magick;
 
@@ -3177,7 +3232,7 @@ sub find_in_path {
     my ($retval);
 
     undef $retval;
-    foreach $dir (split (/:/, $ENV{'PATH'})) {
+    foreach my $dir (split (/:/, $ENV{'PATH'})) {
 	if (-r "$dir/$prog" && -x "$dir/$prog") {
 	    $retval = "$dir/$prog";
 	}
@@ -3403,7 +3458,7 @@ sub write_video_icons {
     my ($tmp_jpg_dir) = @_;
     my ($img);
 
-    foreach $key (keys %png) {
+    foreach my $key (keys %png) {
 	next if $key !~ /video/;
 	if (! open (IMG, '>' . $tmp_jpg_dir . '/' . $key . ".png")) {
 	    printf (STDERR "Could not open video icon file for '$key' for writing - $!\n");
@@ -3499,7 +3554,7 @@ sub create_montage {
 	    warn "$retval" if "$retval";
 	    $retval = $image->Resize(geometry=>$newgeom);
 	    warn "$retval" if "$retval";
-	    $retval = $image->Set(interlace=>Line);
+	    $retval = $image->Set(interlace=>'Line');
 	    warn "$retval" if "$retval";
 	    $retval = $image->Write(filename=>"$destdir/$thumbnail_dir/$montagefile");
 	    warn "$retval" if "$retval";
